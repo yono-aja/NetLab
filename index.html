@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Media belajar interaktif jaringan komputer untuk siswa sekolah">
+<title>NetLab — Belajar Jaringan Komputer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">⌘</div><div><b>NetLab</b><small>Jaringan Komputer</small></div></div>
+    <div class="side-label">RUANG BELAJAR</div>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span> Beranda</button>
+      <button class="nav-item" data-page="materi"><span>▤</span> Materi Belajar</button>
+      <button class="nav-item" data-page="simulator"><span>⌁</span> Simulasi Jaringan</button>
+      <button class="nav-item" data-page="ip"><span>◈</span> Lab IP & Subnet</button>
+      <button class="nav-item" data-page="quiz"><span>✦</span> Kuis Tantangan</button>
+      <button class="nav-item" data-page="glosarium"><span>▦</span> Glosarium</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-card"><div class="mini-icon">🚀</div><b>Jadi Network Explorer!</b><p>Pelajari konsep, coba simulasi, lalu uji pemahamanmu.</p></div><small>NETLAB • MEDIA PEMBELAJARAN</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button><div class="breadcrumb">Sekolah <span>/</span> <b id="crumb">Beranda</b></div><div class="top-right"><span class="status-dot"></span><span>Mode belajar</span><div class="avatar">N</div></div></header>
+    <div class="content" id="content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> DIGITAL SKILLS • LEVEL 01</div><h1>Jelajahi dunia<br><em>jaringan komputer.</em></h1><p>Kenali bagaimana perangkat saling terhubung, bertukar data, dan membentuk internet yang kita gunakan setiap hari.</p><div class="hero-actions"><button class="btn primary" data-go="materi">Mulai belajar <span>→</span></button><button class="btn ghost" data-go="simulator">Coba simulasi <span>⌁</span></button></div><div class="hero-meta"><span>◷ 6+ topik utama</span><span>▣ Interaktif</span><span>◎ Untuk siswa</span></div></div>
+          <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="node n1">▣<small>Laptop</small></div><div class="node n2">⌁<small>Router</small></div><div class="node n3">▤<small>Server</small></div><div class="node n4">▥<small>Phone</small></div><div class="core"><span>◎</span><b>NETWORK</b><small>CONNECTED</small></div><div class="connect-line"></div></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">LEARNING PATH</div><h2>Mulai dari sini</h2><p>Ikuti jalur belajar dari konsep paling dasar.</p></div><span class="pill">6 modul</span></div>
+        <div class="module-grid" id="moduleGrid"></div>
+        <div class="bottom-grid"><div class="panel tip-panel"><div class="panel-icon">💡</div><div><b>Tahukah kamu?</b><p>Internet adalah jaringan dari banyak jaringan. Perangkat di berbagai belahan dunia dapat bertukar data karena menggunakan aturan komunikasi yang sama.</p></div></div><div class="panel progress-panel"><div class="progress-top"><b>Progres belajar</b><span id="progressText">0%</span></div><div class="progress-track"><div id="progressBar"></div></div><small>Selesaikan materi untuk membuka semua pengetahuan.</small></div></div>
+      </section>
+      <section class="page" id="page-materi"><div class="page-heading"><div class="eyebrow">KNOWLEDGE BASE</div><h1>Materi <em>Belajar</em></h1><p>Konsep jaringan komputer dijelaskan dengan bahasa sederhana dan contoh sehari-hari.</p></div><div class="lesson-layout"><div class="lesson-list" id="lessonList"></div><article class="lesson-detail panel" id="lessonDetail"></article></div></section>
+      <section class="page" id="page-simulator"><div class="page-heading"><div class="eyebrow">NETWORK PLAYGROUND</div><h1>Simulasi <em>Jaringan</em></h1><p>Hubungkan perangkat dan lihat bagaimana data melakukan perjalanan.</p></div><div class="sim-toolbar"><div><b>Topologi sederhana</b><small>Seret? Pilih perangkat lalu tekan kirim data.</small></div><button class="btn primary" id="sendPacket">↗ Kirim paket data</button></div><div class="sim-board panel"><div class="network-lines" id="networkLines"><svg viewBox="0 0 800 400" preserveAspectRatio="none"><path d="M400 200 L160 95 M400 200 L640 95 M400 200 L160 305 M400 200 L640 305" class="wire"/><path d="M400 200 L160 95 M400 200 L640 95 M400 200 L160 305 M400 200 L640 305" class="packet-wire" id="packetWire"/></svg></div><div class="device device-router" id="router"><div class="device-icon">⌁</div><b>Router</b><small>192.168.1.1</small></div><div class="device device-a"><div class="device-icon">▣</div><b>PC 01</b><small>192.168.1.10</small></div><div class="device device-b"><div class="device-icon">▤</div><b>Server</b><small>192.168.1.20</small></div><div class="device device-c"><div class="device-icon">▥</div><b>Laptop</b><small>192.168.1.30</small></div><div class="device device-d"><div class="device-icon">▣</div><b>PC 02</b><small>192.168.1.40</small></div><div class="packet" id="packet">●</div><div class="sim-label">LOCAL AREA NETWORK • LAN</div></div><div class="sim-output panel"><div class="output-head"><b>📡 Aktivitas jaringan</b><button class="text-btn" id="clearLog">Bersihkan</button></div><div id="simLog"><div class="log-empty">Belum ada aktivitas. Tekan “Kirim paket data” untuk memulai.</div></div></div></section>
+      <section class="page" id="page-ip"><div class="page-heading"><div class="eyebrow">IP ADDRESS LAB</div><h1>Lab IP & <em>Subnet</em></h1><p>Kenali alamat IP, network ID, host, dan subnet mask melalui alat sederhana.</p></div><div class="ip-layout"><div class="panel ip-form"><h3>🧪 IPv4 Explorer</h3><label>Alamat IPv4</label><input id="ipInput" value="192.168.1.25" maxlength="15"><label>Subnet mask</label><select id="maskSelect"><option value="24">255.255.255.0 (/24)</option><option value="16">255.255.0.0 (/16)</option><option value="8">255.0.0.0 (/8)</option><option value="26">255.255.255.192 (/26)</option><option value="27">255.255.255.224 (/27)</option><option value="30">255.255.255.252 (/30)</option></select><button class="btn primary full" id="calcIP">Analisis alamat IP →</button><div class="hint">IPv4 terdiri dari 4 oktet dengan nilai 0–255. Contoh: 192.168.1.25</div></div><div class="panel ip-result"><div class="result-head"><span class="result-icon">◈</span><div><b>Hasil analisis</b><small>Network breakdown</small></div></div><div id="ipResults" class="result-grid"></div><div class="binary-wrap"><b>Representasi biner</b><div id="binaryIP" class="binary-ip"></div><small>Setiap oktet memiliki 8 bit.</small></div></div></div><div class="panel subnet-note"><b>📘 Apa itu subnet?</b><p>Subnet membagi satu jaringan IP menjadi beberapa jaringan yang lebih kecil. Subnet mask menentukan bagian alamat yang menjadi network dan bagian yang menjadi host. Semakin besar prefix (misalnya /27), semakin sedikit alamat host dalam satu subnet.</p></div></section>
+      <section class="page" id="page-quiz"><div class="page-heading"><div class="eyebrow">CHECK YOUR KNOWLEDGE</div><h1>Kuis <em>Tantangan</em></h1><p>Uji pemahamanmu. Jawab pertanyaan dan kumpulkan poin!</p></div><div class="quiz-wrap panel" id="quizWrap"><div class="quiz-top"><span class="pill" id="quizCount">PERTANYAAN 1 / 10</span><span class="score">⭐ <b id="score">0</b> poin</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div id="quizQuestion"></div><div id="quizFeedback"></div><div class="quiz-controls"><button class="btn ghost" id="nextQuestion" disabled>Berikutnya →</button></div></div></section>
+      <section class="page" id="page-glosarium"><div class="page-heading"><div class="eyebrow">NETWORK DICTIONARY</div><h1>Glosarium <em>Jaringan</em></h1><p>Kumpulan istilah penting yang sering ditemukan saat belajar jaringan komputer.</p></div><div class="gloss-search"><span>⌕</span><input id="glossSearch" placeholder="Cari istilah, misalnya: router, IP, DNS..."></div><div class="gloss-grid" id="glossGrid"></div></section>
+    </div>
+    <footer><span>NetLab © 2026 • Media belajar jaringan komputer</span><span>Belajar · Eksplorasi · Praktik</span></footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
